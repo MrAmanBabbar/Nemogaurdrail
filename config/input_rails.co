@@ -1,0 +1,8 @@
+define bot refuse blocked request
+  "I'm sorry, but I can't help with that request."
+
+define flow check blocked input
+  $is_blocked = execute check_blocked_keywords
+  if $is_blocked
+    bot refuse blocked request
+    stop

@@ -1,0 +1,18 @@
+# NeMo Guardrails configuration
+# ---------------------------------------------------------
+# We're not using a real LLM yet, so we point "engine" at a
+# fake/stub provider (registered in app.py). This lets you
+# test that the guardrails themselves are blocking prompts
+# correctly, before you plug in a real model (OpenAI, Claude,
+# a local model, etc).
+# ---------------------------------------------------------
+
+models:
+  - type: main
+    engine: fake
+    model: fake-model
+
+rails:
+  input:
+    flows:
+      - check blocked input
